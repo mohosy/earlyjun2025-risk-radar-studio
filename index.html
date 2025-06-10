@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risk Radar Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Risk Radar Studio</h1>
+      <p>Monte Carlo forecast tool for engineering delivery timelines.</p>
+    </header>
+
+    <section class="grid-layout">
+      <div class="planner">
+        <h2>Task Inputs (days)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Optimistic</th>
+              <th>Likely</th>
+              <th>Pessimistic</th>
+            </tr>
+          </thead>
+          <tbody id="taskBody"></tbody>
+        </table>
+
+        <div class="control-row">
+          <label>
+            Simulations
+            <input id="simCount" type="number" min="500" max="25000" step="500" value="6000">
+          </label>
+          <button id="runBtn">Run Forecast</button>
+          <button id="resetBtn" class="ghost">Reset Defaults</button>
+        </div>
+      </div>
+
+      <aside class="metrics">
+        <h2>Forecast Stats</h2>
+        <div class="metric-grid">
+          <article><span>Mean</span><strong id="meanValue">-</strong></article>
+          <article><span>P50</span><strong id="p50Value">-</strong></article>
+          <article><span>P80</span><strong id="p80Value">-</strong></article>
+          <article><span>P95</span><strong id="p95Value">-</strong></article>
+          <article><span>Min</span><strong id="minValue">-</strong></article>
+          <article><span>Max</span><strong id="maxValue">-</strong></article>
+        </div>
+
+        <h2>Task Risk Heat</h2>
+        <ul id="riskList" class="risk-list"></ul>
+      </aside>
+    </section>
+
+    <section class="chart-shell">
+      <h2>Completion Date Distribution</h2>
+      <canvas id="histogram" width="1180" height="420"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
